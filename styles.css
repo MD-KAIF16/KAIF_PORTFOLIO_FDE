@@ -1,0 +1,109 @@
+:root {
+  --ink: #09090b;
+  --paper: #f3efe6;
+  --cream: #fffaf2;
+  --red: #bd2f43;
+  --line-dark: rgba(9,9,11,.14);
+  --line-light: rgba(255,250,242,.14);
+  --container: 1240px;
+}
+
+* { box-sizing:border-box }
+html { scroll-behavior:smooth }
+body { margin:0;overflow-x:hidden;background:var(--paper);color:var(--ink);font-family:"Manrope",Arial,sans-serif;-webkit-font-smoothing:antialiased }
+body.menu-open { overflow:hidden }
+a { color:inherit;text-decoration:none }
+button,input,textarea { font:inherit }
+.container { width:min(calc(100% - 64px),var(--container));margin-inline:auto }
+
+.topbar { height:72px;display:flex;align-items:center;position:fixed;z-index:60;top:0;left:0;right:0;background:rgba(9,9,11,.96);color:var(--cream);border-bottom:1px solid var(--line-light);backdrop-filter:blur(18px) }
+.nav { display:flex;align-items:center;justify-content:space-between }
+.identity { width:40px;height:40px;border:1px solid rgba(255,250,242,.28);border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;letter-spacing:-.04em }
+.nav-links { display:flex;align-items:center;gap:0;font-size:11px;height:72px }
+.nav-links>a:not(.nav-action) { height:72px;padding:0 18px;display:flex;align-items:center;border-left:1px solid var(--line-light);opacity:.62;transition:.2s }.nav-links>a:not(.nav-action):hover{opacity:1;background:rgba(255,250,242,.025)}
+.nav-action { height:40px;margin-left:18px;border:1px solid var(--cream);border-radius:100px;padding:0 15px;display:flex;align-items:center;gap:14px }.nav-action span{color:var(--red)}
+.menu { display:none!important;width:44px;height:44px;border:0;background:none;padding:8px }.menu span{display:block;width:22px;height:1px;background:var(--cream);margin:6px auto}
+
+.hero { min-height:690px;padding-top:76px;background:var(--ink);color:var(--cream) }
+.hero-inner { min-height:614px;display:grid;grid-template-columns:58% 42%;border-left:1px solid var(--line-light);border-right:1px solid var(--line-light) }
+.hero-copy { display:flex;flex-direction:column;justify-content:center;padding:58px 7% }
+.availability { display:flex;align-items:center;gap:10px;margin:0 0 26px;font:500 9px "DM Mono";text-transform:uppercase;letter-spacing:.15em;opacity:.7 }.availability span{width:7px;height:7px;border-radius:50%;background:var(--red)}
+.hero h1 { margin:0;font:400 clamp(74px,7.8vw,112px)/.79 "Instrument Serif";letter-spacing:-.06em }.hero h1 em{color:var(--red);font-style:italic}
+.lede { max-width:570px;margin:32px 0 28px;color:rgba(255,250,242,.68);font-size:15px;line-height:1.75 }.lede strong{color:var(--cream)}
+.hero-actions { display:flex;align-items:center;gap:22px }
+.primary-button { height:52px;border:1px solid var(--red);background:var(--red);color:var(--cream);display:inline-flex;align-items:center;justify-content:center;gap:24px;padding:0 20px;font-size:11px;font-weight:800;cursor:pointer }
+.text-button { height:52px;display:inline-flex;align-items:center;gap:12px;border-bottom:1px solid var(--line-light);font-size:11px;font-weight:700 }.text-button span{color:var(--red)}
+
+.hero-art { position:relative;overflow:hidden;border-left:1px solid var(--line-light);background:radial-gradient(circle at 50% 43%,rgba(189,47,67,.12),transparent 34%),var(--ink) }
+.hero-grid-art { position:absolute;inset:0;background-image:linear-gradient(var(--line-light) 1px,transparent 1px),linear-gradient(90deg,var(--line-light) 1px,transparent 1px);background-size:38px 38px;opacity:.34 }
+.fde-core { position:absolute;z-index:3;left:50%;top:44%;width:190px;height:190px;transform:translate(-50%,-50%);border:1px solid rgba(255,250,242,.24);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 0 0 34px rgba(189,47,67,.025),0 0 0 68px rgba(189,47,67,.018) }
+.fde-core:before { content:"";position:absolute;inset:18px;border:1px solid rgba(189,47,67,.55);border-radius:50% }.fde-core small{font:500 7px "DM Mono";letter-spacing:.16em;color:#aaa}.fde-core strong{font:400 58px/.9 "Instrument Serif";margin:10px 0 8px}.fde-core span{font:500 7px "DM Mono";letter-spacing:.18em;color:var(--red)}
+.fde-loop { position:absolute;z-index:4;height:34px;border:1px solid var(--line-light);background:var(--ink);display:flex;align-items:center;gap:8px;padding:0 10px;font:500 7px "DM Mono";letter-spacing:.08em }.fde-loop i{width:6px;height:6px;border-radius:50%;background:var(--red)}
+.loop-one{left:8%;top:25%}.loop-two{right:7%;top:39%}.loop-three{left:14%;bottom:18%}.hero-art>p{position:absolute;z-index:4;left:24px;bottom:18px;margin:0;font:500 8px "DM Mono";letter-spacing:.08em;color:rgba(255,250,242,.62)}.hero-art>p b{color:var(--red);margin:0 7px}
+
+.ticker { height:52px;background:var(--red);color:var(--cream);display:flex;align-items:center;overflow:hidden }.ticker-track{width:max-content;display:flex;align-items:center;gap:24px;animation:ticker 24s linear infinite}.ticker-track span{font:500 9px "DM Mono";letter-spacing:.1em}.ticker-track i{font-style:normal;font-size:8px}@keyframes ticker{to{transform:translateX(-50%)}}
+
+.section { padding:118px 0 }
+.section-head { margin-bottom:58px }.section-head>p{display:flex;align-items:center;gap:12px;margin:0 0 22px;font:500 9px "DM Mono";text-transform:uppercase;letter-spacing:.16em}.section-head>p span{color:#8e8a82}
+.section-head h2{margin:0;font:400 clamp(58px,7vw,88px)/.86 "Instrument Serif";letter-spacing:-.05em}.section-head h2 em{color:var(--red);font-style:italic}
+
+.profile { background:var(--paper) }
+.profile-grid { display:grid;grid-template-columns:60% 40%;border-top:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark) }
+.profile-lead { margin:0;padding:42px 60px 42px 0;border-right:1px solid var(--line-dark);font:400 34px/1.14 "Instrument Serif" }
+.profile-facts { display:flex;flex-direction:column;justify-content:center;padding-left:42px }.profile-facts span{min-height:48px;border-bottom:1px solid var(--line-dark);display:flex;align-items:center;gap:10px;font-size:10px}.profile-facts span:last-child{border:0}.profile-facts b{font:400 22px "Instrument Serif";color:var(--red)}
+
+.work { background:var(--ink);color:var(--cream) }.work .section-head>p span{color:#777}
+.project { border-top:1px solid var(--line-light);padding:18px 0 28px }.project:last-child{border-bottom:1px solid var(--line-light)}
+.project-meta { height:38px;display:flex;justify-content:space-between;align-items:flex-start;font:500 8px "DM Mono";text-transform:uppercase;letter-spacing:.12em;color:#8e8a82 }.project-meta span{color:var(--red)}
+.project-body { display:grid;grid-template-columns:38% 62%;gap:0;min-height:360px }.project-body.reverse{grid-template-columns:62% 38%}.project-body.reverse .project-copy{order:2;padding:28px 0 28px 44px}.project-body.reverse .architecture{order:1}
+.project-copy { display:flex;flex-direction:column;justify-content:center;padding:28px 44px 28px 0 }.project-type{margin:0;font:500 8px "DM Mono";text-transform:uppercase;letter-spacing:.12em;color:var(--red)}.project-copy h3{margin:12px 0;font:400 46px/.92 "Instrument Serif";letter-spacing:-.035em}.project-copy>p:not(.project-type){margin:0;color:#bbb7ae;font-size:11px;line-height:1.75}
+.project-copy dl{margin:18px 0 0;border-top:1px solid var(--line-light)}.project-copy dl div{min-height:42px;border-bottom:1px solid var(--line-light);display:grid;grid-template-columns:72px 1fr;align-items:center}.project-copy dt{font:500 7px "DM Mono";color:#777}.project-copy dd{margin:0;font-size:8px;color:#d1cec6}
+
+.architecture { height:360px;border:1px solid var(--line-light);background:rgba(255,250,242,.025);padding:16px }.architecture-head{height:38px;border-bottom:1px solid var(--line-light);display:flex;justify-content:space-between;align-items:flex-start;font:500 7px "DM Mono";letter-spacing:.12em;color:#777}.architecture-head b{font-size:7px;color:#a7a39b}
+.architecture-flow{height:250px;display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr 34px 1fr;align-items:center}.flow-node{height:118px;border:1px solid var(--line-light);display:flex;flex-direction:column;justify-content:center;padding:12px;position:relative}.flow-node span{position:absolute;top:8px;right:8px;font:500 6px "DM Mono";color:var(--red)}.flow-node strong{font-size:9px}.flow-node small{margin-top:8px;font-size:7px;color:#777}.accent-node{border-color:rgba(185,50,69,.7);background:rgba(185,50,69,.06)}.flow-line{height:1px;background:var(--red);position:relative}.flow-line:after{content:"";position:absolute;right:-1px;top:-2px;width:5px;height:5px;border-right:1px solid var(--red);border-top:1px solid var(--red);transform:rotate(45deg)}
+.architecture-base{height:38px;border-top:1px solid var(--line-light);display:flex;justify-content:flex-end;align-items:flex-end;gap:16px;font:500 6px "DM Mono";color:#777}
+
+.booking-flow{height:250px;display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr 34px 1fr;align-items:center}.booking-flow>div{height:118px;border:1px solid var(--line-light);display:flex;flex-direction:column;justify-content:center;padding:12px}.booking-flow>div span{font:500 7px "DM Mono";color:var(--red);margin-bottom:26px}.booking-flow>div strong{font-size:9px}.booking-flow>div small{margin-top:7px;font-size:7px;color:#777}.booking-flow>i{height:1px;background:var(--red);position:relative}.booking-flow>i:after{content:"";position:absolute;right:-1px;top:-2px;width:5px;height:5px;border-right:1px solid var(--red);border-top:1px solid var(--red);transform:rotate(45deg)}
+
+.experience { background:var(--paper) }.timeline{border-top:1px solid var(--line-dark)}
+.timeline article{min-height:150px;border-bottom:1px solid var(--line-dark);display:grid;grid-template-columns:220px 1fr;align-items:center}.timeline time{font:500 8px "DM Mono";color:#777}.timeline article div{padding-left:36px;border-left:1px solid var(--line-dark)}.timeline p{margin:0 0 6px;font-size:10px;color:#777}.timeline h3{margin:0 0 8px;font:400 32px "Instrument Serif"}.timeline span{font-size:11px;color:#777}
+
+.stack { background:#e9e4da }.stack-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark)}.stack-grid article{min-height:220px;padding:26px 22px;border-right:1px solid var(--line-dark)}.stack-grid article:first-child{padding-left:0}.stack-grid article:last-child{border-right:0}.stack-grid article>span{font:500 8px "DM Mono";color:#777}.stack-grid h3{margin:70px 0 12px;font:400 28px "Instrument Serif"}.stack-grid p{margin:0;font-size:10px;line-height:1.7;color:#666}
+
+.contact { background:var(--red);color:var(--cream) }.contact-grid{display:grid;grid-template-columns:1fr 45%;gap:10%}.contact-grid>div>p{display:flex;align-items:center;gap:12px;margin:0 0 22px;font:500 9px "DM Mono";text-transform:uppercase;letter-spacing:.16em}.contact h2{margin:0;font:400 clamp(58px,7vw,88px)/.86 "Instrument Serif";letter-spacing:-.05em}.contact h2 em{font-style:italic;color:var(--ink)}
+.contact-form{display:grid;gap:16px}.contact-form label span{display:block;margin-bottom:8px;font:500 8px "DM Mono";text-transform:uppercase;letter-spacing:.08em}.contact-form input,.contact-form textarea{width:100%;border:0;border-bottom:1px solid rgba(255,250,242,.44);background:transparent;color:var(--cream);border-radius:0;padding:10px 0;outline:none;resize:none}.contact-form input::placeholder,.contact-form textarea::placeholder{color:rgba(255,250,242,.58)}.contact-form .primary-button{justify-self:start;margin-top:8px;border-color:var(--cream)}
+
+.footer { background:var(--ink);color:var(--cream);padding:58px 0 20px }.footer-main{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;padding-bottom:38px}.footer-mark{border-color:var(--line-light)}.footer-main>p{margin:0;text-align:center;font:400 22px/1.15 "Instrument Serif"}.footer-links{justify-self:end;display:flex;gap:8px}.footer-links a{height:38px;border:1px solid var(--line-light);border-radius:100px;padding:0 12px;display:flex;align-items:center;font-size:9px}.footer-base{border-top:1px solid var(--line-light);padding-top:18px;display:flex;justify-content:space-between;font-size:9px;color:rgba(255,250,242,.52)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .container{width:min(calc(100% - 36px),var(--container))}
+  .topbar{height:72px}.menu{display:block!important;z-index:52}.nav-links{position:fixed!important;z-index:55!important;top:0!important;left:0!important;width:100vw!important;height:100dvh!important;background:var(--ink)!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:24px!important;font:400 38px "Instrument Serif"!important;opacity:0!important;pointer-events:none!important}.nav-links.open{opacity:1!important;pointer-events:auto!important}.nav-action{font:700 12px "Manrope"!important}
+  .hero{min-height:auto;padding-top:72px}.hero-inner{grid-template-columns:1fr}.hero-copy{min-height:520px;padding:58px 18px}.hero h1{font-size:clamp(58px,15vw,82px)}.hero-art{height:390px;border-left:0;border-top:1px solid var(--line-light)}
+  .section{padding:88px 0}.profile-grid{grid-template-columns:1fr}.profile-lead{border-right:0;border-bottom:1px solid var(--line-dark);padding:38px 0}.profile-facts{padding:18px 0}.project-body,.project-body.reverse{grid-template-columns:1fr}.project-body.reverse .project-copy{order:1;padding:24px 0 0}.project-body.reverse .architecture{order:2}.project-copy,.project-body.reverse .project-copy{padding:24px 0 0}.project-copy dl{display:none}.architecture{height:300px}.architecture-flow,.booking-flow{height:210px}.footer-main{grid-template-columns:1fr 1fr}.footer-links{grid-column:1/-1;justify-self:start;margin-top:24px}.contact-grid{grid-template-columns:1fr;gap:48px}.timeline article{grid-template-columns:150px 1fr}.stack-grid{grid-template-columns:1fr 1fr}.stack-grid article:nth-child(2){border-right:0}.stack-grid article:nth-child(3){border-top:1px solid var(--line-dark);padding-left:0}.stack-grid article:nth-child(4){border-top:1px solid var(--line-dark)}
+}
+
+@media (max-width:560px){
+  .container{width:min(calc(100% - 28px),var(--container))}
+  .hero-copy{min-height:510px;padding:48px 14px}.hero h1{font-size:52px}.lede{font-size:13px}.hero-actions{flex-direction:column;align-items:flex-start}.primary-button,.text-button{width:100%}.text-button{justify-content:center}  .hero-art{height:300px}.fde-core{width:150px;height:150px}.fde-core strong{font-size:46px}.fde-loop{height:30px;font-size:6px}.loop-one{left:4%;top:22%}.loop-two{right:3%;top:43%}.loop-three{left:8%;bottom:15%}.hero-art>p{left:14px;bottom:10px;font-size:6px}
+  .ticker{height:48px}.section{padding:72px 0}.section-head{margin-bottom:42px}.section-head h2{font-size:46px}.profile-lead{font-size:27px}.project{padding:14px 0 20px}.project-copy h3{font-size:36px}.project-summary{font-size:10px}.architecture{height:250px;padding:10px}.architecture-flow,.booking-flow{height:170px;grid-template-columns:1fr 12px 1fr 12px 1fr 12px 1fr}.flow-node,.booking-flow>div{height:94px;padding:7px}.flow-node strong,.booking-flow>div strong{font-size:7px}.flow-node small,.booking-flow>div small{font-size:5px}.architecture-base{height:30px;gap:8px}.booking-flow>div span{margin-bottom:16px}
+  .timeline article{grid-template-columns:1fr;gap:10px;padding:24px 0}.timeline article div{padding-left:0;border-left:0}.timeline h3{font-size:27px}.stack-grid{grid-template-columns:1fr}.stack-grid article{min-height:180px;border-right:0;border-bottom:1px solid var(--line-dark);padding:22px 0}.stack-grid article:nth-child(3){border-top:0}.stack-grid h3{margin-top:42px}.contact h2{font-size:46px}.footer-main{grid-template-columns:1fr}.footer-main>p{text-align:left;margin-top:24px}.footer-links{flex-wrap:wrap}.footer-base{margin-top:8px}
+}
+
+@media (min-width:901px){
+  .menu{display:none!important}
+  .nav-links{
+    position:static!important;
+    width:auto!important;
+    height:72px!important;
+    background:transparent!important;
+    display:flex!important;
+    flex-direction:row!important;
+    justify-content:flex-end!important;
+    gap:0!important;
+    opacity:1!important;
+    pointer-events:auto!important
+  }
+}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ticker-track{animation:none}.reveal{opacity:1;transform:none}}
